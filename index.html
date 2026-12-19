@@ -3,11 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ananta — Lightweight Windows Apps & Tools</title>
-  <meta name="description" content="Download free, lightweight, low-CPU Windows tools built by Ananta: Potato Minecraft Launcher, ADM Pro Download Manager, and ABS Studio Screen Recorder." />
-  <meta property="og:title" content="Ananta — Lightweight Windows Apps" />
-  <meta property="og:description" content="Fast, zero-bloat desktop utilities built for everyday and low-spec PCs." />
+  <title>Ananta — Lightweight Windows Apps: Potato Minecraft Launcher, ADM Pro &amp; ABS Studio</title>
+  <meta name="description" content="Download free, lightweight, low-CPU Windows apps built by Ananta: Potato Minecraft Launcher v5.0.0, ADM Pro Download Manager v7.0, and ABS Studio Screen Recorder v1.0." />
+  <meta name="keywords" content="Potato Minecraft Launcher, ADM Pro, Ananta Download Manager, ABS Studio, low CPU screen recorder, free Windows download manager, lightweight Minecraft launcher, low-spec PC tools" />
+  <meta name="author" content="Ananta" />
+  <link rel="canonical" href="https://ananta332.github.io/ananta-apps/" />
+  <meta property="og:title" content="Ananta — Lightweight Windows Apps &amp; Tools" />
+  <meta property="og:description" content="Fast, zero-bloat desktop utilities built for everyday and low-spec PCs — with real screenshots and SHA-256 verified installers." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ananta332.github.io/ananta-apps/" />
+  <meta property="og:image" content="https://ananta332.github.io/ananta-apps/assets/screenshots/potato-home.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ananta — Lightweight Windows Apps" />
+  <meta name="twitter:description" content="Potato Minecraft Launcher, ADM Pro Download Manager, and ABS Studio low-CPU Screen Recorder — free for Windows 10/11." />
+  <meta name="twitter:image" content="https://ananta332.github.io/ananta-apps/assets/screenshots/potato-home.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Potato Minecraft Launcher",
+        "softwareVersion": "5.0.0",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "GameApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://github.com/ananta332/ananta-apps/releases/download/potato-mc-v5.0.0/Potato.Minecraft.Launcher.Setup.exe",
+        "screenshot": "https://ananta332.github.io/ananta-apps/assets/screenshots/potato-home.webp",
+        "author": { "@type": "Person", "name": "Ananta" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ADM Pro",
+        "softwareVersion": "7.0",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "UtilitiesApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://github.com/ananta332/ananta-apps/releases/download/adm-pro-v7.0/ADM_Pro_Setup.exe",
+        "screenshot": "https://ananta332.github.io/ananta-apps/assets/screenshots/adm-yt-menu.webp",
+        "author": { "@type": "Person", "name": "Ananta" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ABS Studio",
+        "softwareVersion": "1.0",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "MultimediaApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://github.com/ananta332/ananta-apps/releases/download/abs-studio-v1.0/ABS_Setup.exe",
+        "screenshot": "https://ananta332.github.io/ananta-apps/assets/screenshots/abs-studio.webp",
+        "author": { "@type": "Person", "name": "Ananta" }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="assets/icons/potato-mc-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,8 +76,8 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#apps">Apps</a>
+        <a href="#screenshots">Screenshots</a>
         <a href="#lab">Lab</a>
-        <a href="#why">Why Lightweight</a>
         <a href="#feedback">Feedback</a>
       </nav>
 
@@ -46,8 +95,8 @@
     </div>
     <div class="mobile-nav" id="mobileNav" hidden>
       <a href="#apps">Apps</a>
+      <a href="#screenshots">Screenshots</a>
       <a href="#lab">Lab</a>
-      <a href="#why">Why Lightweight</a>
       <a href="#feedback">Feedback</a>
       <a href="#" id="mobileGithubBtn" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
     </div>
@@ -124,6 +173,26 @@
         </div>
 
         <div class="apps-grid" id="appsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Real App Previews</span>
+            <h2>Screenshots from Windows</h2>
+          </div>
+          <div class="filter-bar gallery-filter" role="tablist" aria-label="Filter screenshots by app">
+            <button class="filter-btn active" type="button" data-gallery-filter="all" role="tab" aria-selected="true">All (10)</button>
+            <button class="filter-btn" type="button" data-gallery-filter="potato-mc-launcher" role="tab" aria-selected="false">Potato MC</button>
+            <button class="filter-btn" type="button" data-gallery-filter="adm-pro" role="tab" aria-selected="false">ADM Pro</button>
+            <button class="filter-btn" type="button" data-gallery-filter="abs-studio" role="tab" aria-selected="false">ABS Studio</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
           <!-- Rendered by JS -->
         </div>
       </div>
@@ -240,6 +309,17 @@
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close details">&times;</button>
       <div id="modalBody"></div>
     </div>
+  </div>
+
+  <!-- Lightbox Viewer -->
+  <div class="lightbox-backdrop" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close preview">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Previous screenshot">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Next screenshot">&#8250;</button>
   </div>
 
   <!-- Toast Notification -->

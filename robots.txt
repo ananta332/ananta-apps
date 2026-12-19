@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ananta332.github.io/ananta-apps/sitemap.xml
