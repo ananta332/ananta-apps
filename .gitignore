@@ -1,0 +1,15 @@
+# Never commit large installer binaries directly into the Git repo.
+# Upload .exe installers to GitHub Releases instead.
+*.exe
+*.msi
+*.zip
+*.rar
+*.7z
+*.iso
+
+# OS & editor files
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
