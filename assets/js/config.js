@@ -23,6 +23,13 @@ window.SITE_CONFIG = {
       shortDescription: "Modern low-spec Minecraft launcher with multi-loader support, built-in Modrinth browser, 1-click FPS boost pack, and 3D skin/cape preview.",
       fullDescription: "Pro Studio Edition built for smooth Minecraft gaming on potato PCs. Manage instances across multiple mod loaders, browse Modrinth mods and shaders inside the launcher, back up your worlds, and diagnose crashes automatically.",
       highlights: ["Multi-Loader", "Modrinth + FPS Pack", "3D Skin Viewer"],
+      screenshots: [
+        { src: "assets/screenshots/potato-home.webp", caption: "Play & Launch — Fabric, FPS Ultra Mode & 3D character preview" },
+        { src: "assets/screenshots/potato-skins.webp", caption: "Account & 3D Skin Studio — Free / Ely.by accounts, capes & Elytra" },
+        { src: "assets/screenshots/potato-versions.webp", caption: "Version & Java Runtime Manager — Java 8, 17 & 21 in one click" },
+        { src: "assets/screenshots/potato-worlds.webp", caption: "Worlds & Gallery — 1-click .zip world backup & screenshot viewer" },
+        { src: "assets/screenshots/potato-settings.webp", caption: "Settings & Themes — RAM slider, scenic themes & custom wallpaper" }
+      ],
       features: [
         "Unified engine: Fabric, Vanilla, NeoForge, Forge, Quilt & OptiFine",
         "Built-in Modrinth browser (Mods, Shaders, Resource Packs)",
@@ -51,6 +58,12 @@ window.SITE_CONFIG = {
       shortDescription: "Fast multi-connection download manager with browser extension capture, yt-dlp video/audio downloader, and automatic file categorization.",
       fullDescription: "ADM Pro (Ananta Download Manager) combines multi-threaded HTTP downloads with built-in yt-dlp + FFmpeg media downloading, smart browser extension capture, and clean automatic folder sorting for Programs, Video, Music, Compressed files, and Documents.",
       highlights: ["8-Thread Speed", "yt-dlp + FFmpeg", "Browser Capture"],
+      screenshots: [
+        { src: "assets/screenshots/adm-yt-menu.webp", caption: "Browser extension — 4K/2K/1080p video & MP3 320kbps quality picker" },
+        { src: "assets/screenshots/adm-new-dl.webp", caption: "New Download dialog — auto category, 8 connections & subtitles" },
+        { src: "assets/screenshots/adm-progress.webp", caption: "Live download progress — real-time speed graph & multi-connection view" },
+        { src: "assets/screenshots/adm-complete.webp", caption: "Download Complete popup — open file or folder in one click" }
+      ],
       features: [
         "Multi-connection downloads (up to 8 parallel threads)",
         "Built-in yt-dlp + FFmpeg video & audio extraction",
@@ -78,6 +91,9 @@ window.SITE_CONFIG = {
       shortDescription: "OBS-inspired screen recorder engineered for ultra-low CPU usage with Intel QuickSync GPU encoding and live desktop + mic audio mixing.",
       fullDescription: "ABS Studio keeps recording smooth even on older dual-core laptops. It uses DXGI Desktop Duplication with automatic GDI fallback and auto-pauses the live preview during recording to drop UI CPU usage near 0%.",
       highlights: ["QuickSync GPU", "DXGI Capture", "WASAPI Audio"],
+      screenshots: [
+        { src: "assets/screenshots/abs-studio.webp", caption: "ABS Studio main workspace — Scenes, Sources, Audio Mixer & QuickSync H.264 (CPU: 3.7%)" }
+      ],
       features: [
         "Hardware GPU H.264 encoding via Intel QuickSync (h264_mf)",
         "DXGI Desktop Duplication (ddagrab) with GDI auto-fallback",

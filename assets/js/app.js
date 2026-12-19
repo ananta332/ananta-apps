@@ -140,6 +140,13 @@
       const isReady = app.status === "ready";
       const dlUrl = getDownloadUrl(app);
       const chips = (app.highlights || []).slice(0, 3).map(h => `<span class="chip">${escapeHtml(h)}</span>`).join("");
+      const shots = app.screenshots || [];
+      const previewHtml = shots.length
+        ? `<button type="button" class="card-preview" data-preview-app="${escapeHtml(app.id)}" aria-label="Preview ${escapeHtml(app.name)} screenshots">
+             <img src="${escapeHtml(shots[0].src)}" alt="${escapeHtml(shots[0].caption)}" loading="lazy" />
+             <span class="card-preview-badge">${shots.length} ${shots.length === 1 ? "shot" : "shots"}</span>
+           </button>`
+        : "";
 
       return `
         <article class="app-card">
@@ -149,6 +156,7 @@
               ${isReady ? "Ready" : "Paused Lab"}
             </span>
           </div>
+          ${previewHtml}
           <h3>${escapeHtml(app.name)}</h3>
           <div class="app-meta">
             <span>${escapeHtml(app.version)}</span>
@@ -175,6 +183,16 @@
       `;
     }).join("");
 
+    grid.querySelectorAll("[data-preview-app]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const app = cfg.apps.find(a => a.id === btn.dataset.previewApp);
+        if (app && app.screenshots && app.screenshots.length) {
+          const items = app.screenshots.map(s => ({ ...s, appName: app.name }));
+          openLightbox(items, 0);
+        }
+      });
+    });
+
     grid.querySelectorAll("[data-open-modal]").forEach(btn => {
       btn.addEventListener("click", () => {
         const app = cfg.apps.find(a => a.id === btn.dataset.openModal);
@@ -186,6 +204,88 @@
       const app = cfg.apps.find(a => a.id === link.dataset.downloadId);
       if (app) link.addEventListener("click", e => handleDownloadClick(e, app));
     });
+  }
+
+  let activeLightboxItems = [];
+  let activeLightboxIndex = 0;
+
+  function getAllGalleryItems(filter = "all") {
+    const out = [];
+    cfg.apps.forEach(app => {
+      if (filter !== "all" && app.id !== filter) return;
+      (app.screenshots || []).forEach(shot => {
+        out.push({
+          ...shot,
+          appId: app.id,
+          appName: app.name,
+          isDialog: app.id === "adm-pro"
+        });
+      });
+    });
+    return out;
+  }
+
+  function renderGallery(filter = "all") {
+    const grid = document.getElementById("galleryGrid");
+    if (!grid) return;
+    const items = getAllGalleryItems(filter);
+    grid.innerHTML = items.map((item, idx) => `
+      <button type="button" class="gallery-item ${item.isDialog ? "is-dialog" : ""}" data-shot-index="${idx}">
+        <span class="gallery-thumb">
+          <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" loading="lazy" />
+        </span>
+        <span class="gallery-meta">
+          <span class="gallery-app">${escapeHtml(item.appName)}</span>
+          <span class="gallery-cap">${escapeHtml(item.caption)}</span>
+        </span>
+      </button>
+    `).join("");
+
+    grid.querySelectorAll("[data-shot-index]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        openLightbox(items, Number(btn.dataset.shotIndex));
+      });
+    });
+  }
+
+  function openLightbox(items, index = 0) {
+    if (!items || !items.length) return;
+    activeLightboxItems = items;
+    activeLightboxIndex = (index + items.length) % items.length;
+    updateLightbox();
+    const lb = document.getElementById("lightbox");
+    if (lb) lb.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function updateLightbox() {
+    const item = activeLightboxItems[activeLightboxIndex];
+    const img = document.getElementById("lightboxImg");
+    const cap = document.getElementById("lightboxCaption");
+    const prev = document.getElementById("lightboxPrevBtn");
+    const next = document.getElementById("lightboxNextBtn");
+    if (!item || !img || !cap) return;
+    img.src = item.src;
+    img.alt = item.caption;
+    cap.textContent = `${item.appName} — ${item.caption} (${activeLightboxIndex + 1}/${activeLightboxItems.length})`;
+    const multi = activeLightboxItems.length > 1;
+    if (prev) prev.hidden = !multi;
+    if (next) next.hidden = !multi;
+  }
+
+  function stepLightbox(delta) {
+    if (activeLightboxItems.length <= 1) return;
+    activeLightboxIndex = (activeLightboxIndex + delta + activeLightboxItems.length) % activeLightboxItems.length;
+    updateLightbox();
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById("lightbox");
+    if (lb) lb.hidden = true;
+    const modal = document.getElementById("appModal");
+    if (!modal || modal.hidden) {
+      document.body.style.overflow = "";
+    }
   }
 
   function renderLabSection() {
@@ -225,6 +325,20 @@
     const dlUrl = getDownloadUrl(app);
 
     const featuresHtml = (app.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join("");
+    const shots = app.screenshots || [];
+    const shotsHtml = shots.length
+      ? `
+        <div class="modal-section">
+          <h4>Screenshots</h4>
+          <div class="modal-shots">
+            ${shots.map((s, i) => `
+              <button type="button" class="modal-shot-btn" data-modal-shot="${i}" aria-label="${escapeHtml(s.caption)}">
+                <img src="${escapeHtml(s.src)}" alt="${escapeHtml(s.caption)}" loading="lazy" />
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      ` : "";
     const hotkeysHtml = app.hotkeys && app.hotkeys.length
       ? `
         <div class="modal-section">
@@ -276,6 +390,7 @@
         <ul class="feature-list">${featuresHtml}</ul>
       </div>
 
+      ${shotsHtml}
       ${hotkeysHtml}
       ${checksumHtml}
       ${noteHtml}
@@ -297,6 +412,11 @@
     if (hashBtn && app.sha256) {
       hashBtn.addEventListener("click", () => copyText(app.sha256, "SHA-256 checksum copied."));
     }
+    body.querySelectorAll("[data-modal-shot]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        openLightbox(shots.map(s => ({ ...s, appName: app.name })), Number(btn.dataset.modalShot));
+      });
+    });
     const modalDl = document.getElementById("modalDownloadBtn");
     if (modalDl) {
       modalDl.addEventListener("click", e => handleDownloadClick(e, app));
@@ -313,9 +433,9 @@
   }
 
   function initEvents() {
-    document.querySelectorAll(".filter-btn").forEach(btn => {
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => {
+        document.querySelectorAll(".filter-btn[data-filter]").forEach(b => {
           b.classList.remove("active");
           b.setAttribute("aria-selected", "false");
         });
@@ -324,6 +444,31 @@
         renderApps(btn.dataset.filter);
       });
     });
+
+    document.querySelectorAll(".filter-btn[data-gallery-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn[data-gallery-filter]").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        renderGallery(btn.dataset.galleryFilter);
+      });
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbClose = document.getElementById("lightboxCloseBtn");
+    const lbPrev = document.getElementById("lightboxPrevBtn");
+    const lbNext = document.getElementById("lightboxNextBtn");
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lbPrev) lbPrev.addEventListener("click", () => stepLightbox(-1));
+    if (lbNext) lbNext.addEventListener("click", () => stepLightbox(1));
+    if (lb) {
+      lb.addEventListener("click", e => {
+        if (e.target === lb) closeLightbox();
+      });
+    }
 
     const modal = document.getElementById("appModal");
     const closeBtn = document.getElementById("modalCloseBtn");
@@ -334,6 +479,12 @@
       });
     }
     document.addEventListener("keydown", e => {
+      if (lb && !lb.hidden) {
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "ArrowRight") stepLightbox(1);
+        return;
+      }
       if (e.key === "Escape" && modal && !modal.hidden) closeModal();
     });
 
@@ -364,6 +515,7 @@
   bindGlobalLinks();
   renderHeroQuickList();
   renderApps("all");
+  renderGallery("all");
   renderLabSection();
   initEvents();
 })();
